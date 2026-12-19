@@ -20,13 +20,15 @@ splits/
   session_cv/    train, val, test and pool lists of each fold
 ```
 
-The segmentation configs are MMSegmentation 0.30 configs and need the RMDA-Net model and dataset classes, which are part of the code release. Checkpoint paths in `load_from` follow the `work_dirs/<config name>/` layout of the training order below.
+The segmentation configs are MMSegmentation 0.30 configs and need the RMDA-Net model and dataset classes, which are part of the code release. Checkpoint paths in `load_from` follow the `work_dirs/<config name>/` layout of the training order below; where `load_from` is set, it overrides the `pretrained` field.
 
 ## Training order
 
 1. `configs/rmda/serm_r101.py` on SeRM
 2. `configs/rmda/stage1_r101.py` (intended-marking head)
 3. `configs/rmda/stage2_r101_detach.py` or `configs/rmda/stage2_r101.py` (painted-marking head, frozen encoder)
+
+The two Stage-2 configs differ only in `damage_detach`, which stops the painted-head gradient at the encoder; the encoder is frozen in both. With three seeds each, they give the six R101 runs reported in the paper.
 
 The painted-marking targets used in Stage-2 are produced by
 
@@ -54,4 +56,4 @@ Detector: PyTorch 2.5.1, Ultralytics 8.4.84.
 
 ## Data
 
-The images and annotations are subject to the data-management requirements of KICT and are available for non-commercial academic research upon request to the corresponding author, subject to institutional approval.
+The images, annotations, and annotation guideline are subject to the data-management requirements of KICT and are available for non-commercial academic research upon request to the corresponding author, subject to institutional approval.
