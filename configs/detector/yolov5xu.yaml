@@ -1,0 +1,12 @@
+model: yolov5xu.pt
+epochs: 100
+batch: 8
+imgsz: 1088
+optimizer: auto
+seed: 42
+deterministic: true
+amp: true
+close_mosaic: 10
+patience: 1000
+pretrained: true
+data: configs/detector/markings.yaml

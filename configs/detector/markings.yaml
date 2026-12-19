@@ -1,0 +1,12 @@
+path: data/markings_yolo
+train: images/train
+val: images/val
+names:
+  0: arrow
+  1: slow_down
+  2: crosswalk
+  3: white_line
+  4: yellow_line
+  5: text
+  6: speed_bump
+  7: others
