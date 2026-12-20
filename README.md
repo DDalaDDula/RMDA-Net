@@ -56,4 +56,4 @@ Detector: PyTorch 2.5.1, Ultralytics 8.4.84.
 
 ## Data
 
-The images, annotations, and annotation guideline are subject to the data-management requirements of KICT and are available for non-commercial academic research upon request to the corresponding author, subject to institutional approval.
+The images and annotations cannot be shared because of the data-management requirements of KICT.
