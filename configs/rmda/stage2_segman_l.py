@@ -2,7 +2,7 @@ log_config = dict(
     interval=50, hooks=[dict(type='TextLoggerHook', by_epoch=False)])
 dist_params = dict(backend='nccl')
 log_level = 'INFO'
-load_from = 'work_dirs/stage1_segman_l/iter_160000.pth'
+load_from = 'checkpoints/segmanl_stage1_from_stage2swa.pth'
 resume_from = None
 workflow = [('train', 1)]
 cudnn_benchmark = True
@@ -23,8 +23,9 @@ lr_config = dict(
     min_lr=0.0,
     by_epoch=False)
 runner = dict(type='IterBasedRunner', max_iters=80000)
-checkpoint_config = dict(by_epoch=False, interval=8000)
-evaluation = dict(interval=8000, metric='mIoU', save_best='lane.mIoU')
+checkpoint_config = dict(
+    by_epoch=False, interval=8000, max_keep_ckpts=4, save_optimizer=False)
+evaluation = dict(interval=80001, metric='mIoU')
 norm_cfg = dict(type='SyncBN', requires_grad=True)
 find_unused_parameters = False
 model = dict(

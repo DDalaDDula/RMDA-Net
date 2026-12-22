@@ -1,0 +1,12 @@
+model: rtdetr-l.pt
+epochs: 100
+batch: 4
+imgsz: 1088
+optimizer: auto
+seed: 42
+deterministic: true
+amp: true
+close_mosaic: 10
+patience: 1000
+pretrained: true
+data: configs/detector/markings.yaml

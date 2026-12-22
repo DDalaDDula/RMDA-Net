@@ -9,10 +9,10 @@ This repository currently contains the training and evaluation configurations, t
 ```
 configs/
   rmda/          SeRM pretraining, Stage-1 and Stage-2 (DeepLabV3+ R101, SegFormer-B5, SegMAN-L)
-  ablation/      joint Stage-2, no Stage-1, direct damage supervision
+  ablation/      joint Stage-2 (also with a reduced encoder learning rate), no Stage-1, direct damage supervision
   baselines/     LMDA-Net (R50, R101)
   session_cv/    session-wise cross-validation, folds A to C
-  detector/      YOLOv5xu (Ultralytics) and its dataset file
+  detector/      YOLOv5xu, YOLO11x and RT-DETR-L (Ultralytics) and their dataset file
 tools/
   derive_painted_target.py
 splits/
@@ -20,7 +20,7 @@ splits/
   session_cv/    train, val, test and pool lists of each fold
 ```
 
-The segmentation configs are MMSegmentation 0.30 configs and need the RMDA-Net model and dataset classes, which are part of the code release. Checkpoint paths in `load_from` follow the `work_dirs/<config name>/` layout of the training order below; where `load_from` is set, it overrides the `pretrained` field.
+The segmentation configs are MMSegmentation 0.30 configs and need the RMDA-Net model and dataset classes, which are part of the code release. Checkpoint paths in `load_from` follow the `work_dirs/<config name>/` layout of the training order below; where `load_from` is set, it overrides the `pretrained` field. `checkpoints/b5_stage1_from_stage2swa.pth` and `checkpoints/segmanl_stage1_from_stage2swa.pth` hold the Stage-1 encoders of SegFormer-B5 and SegMAN-L, with the intended heads of their first reported models, and will be released with the weights.
 
 ## Training order
 
@@ -42,11 +42,11 @@ python tools/derive_painted_target.py --label-dir <label dir> --damage-dir <dama
 |---|---|
 | rmda/stage2_r101_detach.py | 42, 123, 2024 |
 | rmda/stage2_r101.py | 42, 123, 2024 |
-| rmda/stage2_segformer_b5.py | 1950019555 |
-| rmda/stage2_segman_l.py | 2011282354 |
+| rmda/stage2_segformer_b5.py | 42, 123, 2024 |
+| rmda/stage2_segman_l.py | 42, 123, 2024 |
 | baselines/lmda_r50.py | 1332759456, 123, 2024 |
 | baselines/lmda_r101.py | 42, 123, 2024 |
-| detector/yolov5xu.yaml | 42 |
+| detector/*.yaml | 42 |
 | all other configs | 42 |
 
 ## Environment
