@@ -26,11 +26,11 @@ The segmentation configs are MMSegmentation 0.30 configs and need the RMDA-Net m
 
 1. `configs/rmda/serm_r101.py` on SeRM
 2. `configs/rmda/stage1_r101.py` (intended-marking head)
-3. `configs/rmda/stage2_r101_detach.py` or `configs/rmda/stage2_r101.py` (painted-marking head, frozen encoder)
+3. `configs/rmda/stage2_r101.py` (painted-marking head, frozen encoder)
 
-The two Stage-2 configs differ only in `damage_detach`, which stops the painted-head gradient at the encoder; the encoder is frozen in both. With three seeds each, they give the six R101 runs reported in the paper.
+Stage-2 is run with three seeds, each twice, which gives the six R101 runs reported in the paper.
 
-The painted-marking targets used in Stage-2 are produced by
+The painted-marking targets of Eq. (2) are produced by
 
 ```
 python tools/derive_painted_target.py --label-dir <label dir> --damage-dir <damage dir> --out-dir <painted_label dir>
@@ -40,8 +40,7 @@ python tools/derive_painted_target.py --label-dir <label dir> --damage-dir <dama
 
 | Config | Seeds |
 |---|---|
-| rmda/stage2_r101_detach.py | 42, 123, 2024 |
-| rmda/stage2_r101.py | 42, 123, 2024 |
+| rmda/stage2_r101.py | 42, 123, 2024 (each twice) |
 | rmda/stage2_segformer_b5.py | 42, 123, 2024 |
 | rmda/stage2_segman_l.py | 42, 123, 2024 |
 | baselines/lmda_r50.py | 1332759456, 123, 2024 |

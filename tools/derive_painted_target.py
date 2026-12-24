@@ -1,11 +1,11 @@
-"""Derive the painted-marking target from the intended-marking label and the damage mask.
+"""Derive the painted-marking target (Eq. (2) of the paper) from the intended-marking label and the damage annotation.
 
-painted = 1   where the intended label is a marking and the pixel is not damaged
+painted = 255 (ignore) where the damage annotation is ignore
+          1   where the annotation is not damaged and the intended label is a marking
           0   elsewhere
-          255 (ignore) on a ring of `--ring` pixels around the damaged regions
 
 Intended labels: class index per pixel (0 = background).
-Damage masks: 255 = damaged.
+Damage annotations: 0 = not damaged, 255 = damaged, 128 = ignore.
 
 Example:
   python tools/derive_painted_target.py \
@@ -18,15 +18,14 @@ import os
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import binary_dilation
+
+IGNORE = 128
 
 
-def painted_target(label, damage, ring=2):
-    damaged = damage == 255
-    ignore = binary_dilation(damaged, iterations=ring) & ~damaged
+def painted_target(label, damage):
     out = np.zeros(label.shape, dtype=np.uint8)
-    out[(label > 0) & ~damaged & ~ignore] = 1
-    out[ignore] = 255
+    out[(damage == 0) & (label > 0)] = 1
+    out[damage == IGNORE] = 255
     return out
 
 
@@ -35,7 +34,6 @@ def main():
     ap.add_argument('--label-dir', required=True)
     ap.add_argument('--damage-dir', required=True)
     ap.add_argument('--out-dir', required=True)
-    ap.add_argument('--ring', type=int, default=2)
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -47,7 +45,7 @@ def main():
             damage = np.array(Image.open(damage_path))
         else:
             damage = np.zeros_like(label)
-        Image.fromarray(painted_target(label, damage, args.ring)).save(os.path.join(args.out_dir, name))
+        Image.fromarray(painted_target(label, damage)).save(os.path.join(args.out_dir, name))
     print(f'{len(names)} masks written to {args.out_dir}')
 
 

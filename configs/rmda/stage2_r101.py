@@ -27,7 +27,6 @@ norm_cfg = dict(type='SyncBN', requires_grad=True)
 find_unused_parameters = False
 model = dict(
     type='MultiTaskEncoderDecoder',
-    damage_detach=False,
     pretrained='pretrained/deeplabv3plus_r50-d8_512x1024.pth',
     backbone=dict(
         type='ResNetV1c',
