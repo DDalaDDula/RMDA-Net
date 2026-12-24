@@ -28,6 +28,7 @@ norm_cfg = dict(type='SyncBN', requires_grad=True)
 find_unused_parameters = False
 model = dict(
     type='MultiTaskEncoderDecoder',
+    damage_detach=True,
     pretrained='pretrained/deeplabv3plus_r50-d8_512x1024.pth',
     backbone=dict(
         type='ResNetV1c',
@@ -109,7 +110,7 @@ img_norm_cfg = dict(
 crop_size = (320, 640)
 train_pipeline = [
     dict(type='LoadImageFromFile'),
-    dict(type='LoadMultiTaskAnnotations'),
+    dict(type='LoadMultiTaskAnnotations', damage_remap={255: 0}),
     dict(type='Resize', img_scale=(1280, 320), ratio_range=(0.5, 2.0)),
     dict(type='RandomCrop', crop_size=(320, 640), cat_max_ratio=0.75),
     dict(type='RandomFlip', prob=0.5),
@@ -158,7 +159,7 @@ data = dict(
             split='scvB_train.txt',
             pipeline=[
                 dict(type='LoadImageFromFile'),
-                dict(type='LoadMultiTaskAnnotations'),
+                dict(type='LoadMultiTaskAnnotations', damage_remap={255: 0}),
                 dict(
                     type='Resize',
                     img_scale=(1280, 320),

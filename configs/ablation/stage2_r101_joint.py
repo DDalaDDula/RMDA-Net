@@ -105,7 +105,7 @@ img_norm_cfg = dict(
 crop_size = (320, 640)
 train_pipeline = [
     dict(type='LoadImageFromFile'),
-    dict(type='LoadMultiTaskAnnotations'),
+    dict(type='LoadMultiTaskAnnotations', damage_remap={255: 0}),
     dict(type='Resize', img_scale=(1280, 320), ratio_range=(0.5, 2.0)),
     dict(type='RandomCrop', crop_size=(320, 640), cat_max_ratio=0.75),
     dict(type='RandomFlip', prob=0.5),
@@ -154,7 +154,7 @@ data = dict(
             split='train_split_1611.txt',
             pipeline=[
                 dict(type='LoadImageFromFile'),
-                dict(type='LoadMultiTaskAnnotations'),
+                dict(type='LoadMultiTaskAnnotations', damage_remap={255: 0}),
                 dict(
                     type='Resize',
                     img_scale=(1280, 320),
